@@ -32,4 +32,47 @@ UD链中的第一个被调用的函数就是**AddNode1**，完成这一函数后
 	op_info.opType;	//操作数类型|操作数大小
 	op_info.reg; 	//如果操作数是寄存器用了哪个寄存器
 	op_info.opConst;//操作数常量值
+void convertDisasm2Cmdinfo(t_disasm* disasm, void* cmdbuf, ulong cmdlen, cmd_info* cmdinfo)
+{
+	cmdinfo->ip = disasm->ip;
+	cmdinfo->cmdLen = cmdlen;
+	memcpy(cmdinfo->cmdBuf, cmdbuf, cmdlen);
+	strcpy(cmdinfo->cmd, disasm->result);
+	cmdinfo->optType = GetOpcodeType(disasm->result);
+	
+	LOG(disasm->ip, LSFI("[+] 当前指令: %s", disasm->result), NULL, LOG_HILITE);
+	
+	for (int i = 0; i < 3; i++)
+	{
+		LOG(disasm->ip, LSFI("[+] : 第%d个操作数.opsize: %d",i,disasm->op[i].opsize), NULL, LOG_HILITE);
+		if (!disasm->op[i].opsize)
+			break;
+		cmdinfo->op[i].reg = Regscale2Regtype(&disasm->op[i]);
+		LOG(disasm->ip, LSFI("[+] : 第%d个操作数.reg: %x", i, cmdinfo->op[i].reg), NULL, LOG_HILITE);
+		if (disasm->op[i].seg != 0xFF)
+		{
+			cmdinfo->op[i].opType |= OP_MEM;
+			LOG(disasm->ip, LSFI("[+] : 第%d个操作数.opType: OP_MEM=4", i), NULL, LOG_HILITE);
+
+		}
+		else if (cmdinfo->op[i].reg)
+		{
+			cmdinfo->op[i].opType |= OP_REG;
+			LOG(disasm->ip, LSFI("[+] : 第%d个操作数.opType: OP_REG=1", i), NULL, LOG_HILITE);
+
+		}
+		else
+		{
+			cmdinfo->op[i].opType |= OP_IMM;
+			LOG(disasm->ip, LSFI("[+] : 第%d个操作数.opType: OP_MEM=2", i), NULL, LOG_HILITE);
+
+		}
+
+		cmdinfo->op[i].opType |= (OP_BYTE << (disasm->op[i].opsize/2));
+		LOG(disasm->ip, LSFI("[+] : 第%d个操作数.opType: %x, or.num: %x", i, cmdinfo->op[i].opType, OP_BYTE << (disasm->op[i].opsize / 2)), NULL, LOG_HILITE);
+		cmdinfo->op[i].opConst = disasm->op[i].opconst;
+		LOG(disasm->ip, LSFI("[+] : 第%d个操作数.opconst: %x", i, disasm->op[i].opconst), NULL, LOG_HILITE);
+	}
+	LOG(0, LSFI(""), NULL, LOG_HILITE);
+}
 ```
