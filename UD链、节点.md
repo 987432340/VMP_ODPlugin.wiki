@@ -20,6 +20,7 @@ UD链中的第一个被调用的函数就是**AddNode1**，完成这一函数后
 
 ## 第一部分写cmdInfo
 
+主要的解释在代码的注释里，给出这段我自己加了注释的代码，以及[输出的log](https://github.com/987432340/VMP_ODPlugin/wiki/convertDisasm2Cmdinfo%E5%87%BD%E6%95%B0%E8%BE%93%E5%87%BAlog)
 ```cpp
 /*
 ////////////////////cmd_info信息/////////////////////////////
@@ -78,3 +79,17 @@ void convertDisasm2Cmdinfo(t_disasm* disasm, void* cmdbuf, ulong cmdlen, cmd_inf
 	LOG(0, LSFI(""), NULL, LOG_HILITE);
 }
 ```
+#### 总结一下各个字段
+
+opType字段里包含2部分信息：
+
+- 操作数大小
+
+- 操作类型
+
+
+操作类型的全集只占最后的3个bit，OP_REG=0b1，OP_IMM=0b10，OP_MEM=0b100.
+
+操作数在disasm结构中用字节做单位表示，DWORD操作数大小为4，WORD为2，byte为1。用编码的方式占用opType的高16位表示大小。
+
+
