@@ -84,12 +84,26 @@ void convertDisasm2Cmdinfo(t_disasm* disasm, void* cmdbuf, ulong cmdlen, cmd_inf
 opType字段里包含2部分信息：
 
 - 操作数大小
-
 - 操作类型
 
-
-操作类型的全集只占最后的3个bit，OP_REG=0b1，OP_IMM=0b10，OP_MEM=0b100.
+  操作类型的全集只占最后的3个bit，OP_REG=0b1，OP_IMM=0b10，OP_MEM=0b100.
 
 操作数在disasm结构中用字节做单位表示，DWORD操作数大小为4，WORD为2，byte为1。用编码的方式占用opType的高16位表示大小。
 
 
+
+reg字段也是编码后的寄存器表示，比如esp=0x30000，具体的定义在AsmForm.h的reg_type中编码定义。
+
+
+
+opconst字段一种形式是
+
+    mov     dword ptr [esp], 0D80FC2F
+
+这里的0D80FC2F
+
+还有种形式是
+
+    lea     esp, dword ptr [esp+24]
+
+这里的24
