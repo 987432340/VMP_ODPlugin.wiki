@@ -97,13 +97,14 @@ reg字段也是编码后的寄存器表示，比如esp=0x30000，具体的定义
 
 
 opconst字段一种形式是
-
+```asm
     mov     dword ptr [esp], 0D80FC2F
-
-这里的0D80FC2F
-
-还有种形式是
-
+```
+这里的0D80FC2F，还有种形式是
+```asm
     lea     esp, dword ptr [esp+24]
-
+```
 这里的24
+
+----
+## 第二部分
