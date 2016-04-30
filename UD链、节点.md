@@ -108,3 +108,51 @@ opconst字段一种形式是
 
 ----
 ## 第二部分
+
+写node的其他字段
+
+
+
+```cpp
+	ulong opDef;//oprand def
+	ulong opRef;//oprand ref
+	int stackDef;//stack def
+	
+	int espPos;
+	int espPosDef;
+	int espPosRef;
+	int espPosRRef;
+
+	int ebpPosDef;
+	int ebpPosRef;
+```
+
+#### part1
+
+opDef、opRef的含义大致是，对于当前这条汇编指令，改变了哪个寄存器的值，把改变了的寄存器写在opDef里；对应的，引用了哪个寄存器的值，把引用了的寄存器写在opRef里。这种解释对于下面几条指令比较牵强。
+
+```asm
+;第一种是两个push，感觉好像没引用到esp，但是强行理解压入的数据往哪里压要看esp，所以也算Ref
+[+] 当前指令: pushfd
+Def:[00030000], Ref:[00030000]
+[+] 当前指令: push    F174BBD1
+Def:[00030000], Ref:[00030000]
+;第二种是pushad，def里没出现esp说不过去
+[+] 当前指令: pushad
+Def:[00000000], Ref:[33337777]
+```
+
+#### part2
+
+
+
+stackDef很容易理解，就是这条指令执行后栈的增减变化。
+
+
+
+#### part3
+
+ espPosDef、 espPosRef、espPosRRef这3个变量是用来说明这条指令执行后对栈上哪里的内存位置定义了数据，引用了数据，二次引用了数据。
+
+
+
