@@ -18,9 +18,10 @@ UD链中的第一个被调用的函数就是**AddNode1**，完成这一函数后
 
 -----------------------------------------
 
-### 第一部分主要写的内容
+## 第一部分写cmdInfo
 
 ```cpp
+/*
 ////////////////////cmd_info信息/////////////////////////////
 	ulong ip;						///EIP
 	int optType;//opcode type		///指令类型的枚举值
@@ -32,6 +33,7 @@ UD链中的第一个被调用的函数就是**AddNode1**，完成这一函数后
 	op_info.opType;	//操作数类型|操作数大小
 	op_info.reg; 	//如果操作数是寄存器用了哪个寄存器
 	op_info.opConst;//操作数常量值
+*/
 void convertDisasm2Cmdinfo(t_disasm* disasm, void* cmdbuf, ulong cmdlen, cmd_info* cmdinfo)
 {
 	cmdinfo->ip = disasm->ip;
