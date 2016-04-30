@@ -8,3 +8,24 @@ UD链中的第一个被调用的函数就是AddNode1，完成这一函数后，�
 
 - [x] 分析UD
 - [ ] 添加UD节点2
+
+分析UD函数主要操作node
+
+1. 新建UD节点并写节点的cmdInfo字段
+2. 根据不同的指令，写node的其他字段
+-----------------------------------------
+第一部分主要写的内容
+
+```cpp
+////////////////////cmd_info信息/////////////////////////////
+	ulong ip;						///EIP
+	int optType;//opcode type		///指令类型的枚举值
+	op_info op[3];					///每个操作数信息
+	ulong cmdLen;					///opcode长度
+	char cmdBuf[MAXCMDSIZE];		///opcode
+	char cmd[TEXTLEN];				///汇编指令文本
+/////////////////////////////////////////////////////////////
+	op_info.opType;	//操作数类型|操作数大小
+	op_info.reg; 	//如果操作数是寄存器用了哪个寄存器
+	op_info.opConst;//操作数常量值
+```
