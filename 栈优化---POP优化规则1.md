@@ -1,3 +1,8 @@
+添加POP指令到UD链后，向前搜索第一条向栈里`push`数据的指令，并不一定要是push指令，只要满足下面的条件
+···cpp
+if (tmp->preNode->stackDef<0 && tmp->preNode->espPos < _esp_pos)
+···
+类型的动作也会被优化
 ```asm
 0040159E   jmp     0040F61D                                           Def:[00000000], Ref:[00000000], Sk:[0], EspDef:[0], EspRef:[0], EspRRef:[0]
 0040F61D   pushfd                                                     Def:[00030000], Ref:[00030000], Sk:[-4], EspDef:[-4], EspRef:[0], EspRRef:[0]
