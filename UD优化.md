@@ -20,6 +20,27 @@ RETN
 其他指令
 
 - 往栈里push数据并且esp小于当前esp位置的指令，全部优化掉
+
+```asm
+/*
+    规则如下：tmp->preNode->stackDef<0 && tmp->preNode->espPos < _esp_pos
+    即某一前向节点向栈里压入了数据(push)，且esp位置比当前位置要小
+    为什么esp位置比当前位置小呢？因为当前节点的指令使栈上数据弹出了（pop）
+    
+    实例分析：当有这样的汇编指令序列时，当前节点是0040C4CD，向前优化
+    首先，前一条指令0040C4C6，Sk:[0]，没有push/pop动作，跳过
+    再向前找到0040C4C1，这条指令的esppos(-44)<espPos(-8)，相当于之前push过的4字节数据没啥用了
+    再向前找到0040C4C0，这条指令的esppos(-40)<espPos(-8)，相当于之前push过的32字节数据没啥用了
+*/
+0040C4C0   pushad                                    espPos:[-40], Sk:[-32], EspDef:[-40], EspRef:[0], EspRRef:[0]
+0040C4C1   push    F174BBD1                          espPos:[-44], Sk:[-4], EspDef:[-44], EspRef:[0], EspRRef:[0]
+0040C4C6   mov     dword ptr [esp], 6843BB09         espPos:[-44], Sk:[0], EspDef:[-44], EspRef:[0], EspRRef:[0]
+0040C4CD   lea     esp, dword ptr [esp+24]           espPos:[-08], Sk:[36], EspDef:[0], EspRef:[0], EspRRef:[-8]
+0
+```
+
+这里有个小问题的猜想，这里push，pop的数字刚好吻合，pop了36，向前优化了32+4没什么问题，假如不是这么巧合，向前优化的字节多了，不就炸了么？应该加上对stackdef的验证，万一优化多了就不好了。
+
 - 从栈上pop数据并且在栈上定义数据的位置比当前esp位置小的指令，全部优化掉 
 - 找到esp位置大于或等于当前指令，则优化当前添加的这条指令
 
