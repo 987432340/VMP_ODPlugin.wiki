@@ -1,1 +1,3 @@
 当前分析位置：readcmdchain分析完成！
+
+AnalyseDispatchInfo函数
