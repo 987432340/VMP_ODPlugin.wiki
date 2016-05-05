@@ -41,6 +41,15 @@ RETN
 
 这里有个小问题的猜想，这里push，pop的数字刚好吻合，pop了36，向前优化了32+4没什么问题，假如不是这么巧合，向前优化的字节多了，不就炸了么？应该加上对stackdef的验证，万一优化多了就不好了。
 
+所以这里算是验证吧，直接break，并且优化掉当前节点，正负相抵了
+```
+				else if (tmp->preNode->espPos>=_esp_pos)
+				{
+					_tail->isDiscarded = true;
+					break;
+				}
+```
+
 ```
 00409A65   pushad              (10)                  espPos:[-0000040], Sk:[-32], EspDef:[-40], EspRef:[0], EspRRef:[0]
 00409A66   jmp     00409BF4                          espPos:[-0000040], Sk:[0], EspDef:[0], EspRef:[0], EspRRef:[0]
