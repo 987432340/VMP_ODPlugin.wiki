@@ -86,3 +86,20 @@ RETN
 # 优化UD链
 
 
+**第1种**：优化掉无堆栈操作且无寄存器定义的指令，例如：
+
+```
+jmp、JCC指令
+prefix rep:前缀指令
+```
+
+**第2种**：优化掉给同一寄存器连续赋值的指令
+
+```asm
+;Ref:dx,Def:si
+00409178   xchg    si, dx                             Def:[00000000], Ref:[00000300], Sk:[0], EspDef:[0], EspRef:[0], EspRRef:[0]
+0040A666   pop     dword ptr [esp]                    Def:[00030000], Ref:[00030000], Sk:[0], EspDef:[-40], EspRef:[-44], EspRRef:[0]
+;Ref:eax,Def:esi
+0040A669   lea     esi, dword ptr [eax+A65F4F21]      Def:[03000000], Ref:[00000007], Sk:[0], EspDef:[0], EspRef:[0], EspRRef:[0]
+所以优化掉00409178处的指令
+```
