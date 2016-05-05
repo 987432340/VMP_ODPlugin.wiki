@@ -7,7 +7,7 @@
 
 POP
 
-- 找POP之前Push进数据的指令，退出优化，有log实例
+- 找POP之前Push进数据的指令，退出优化，有[log实例](https://github.com/987432340/VMP_ODPlugin/wiki/%E6%A0%88%E4%BC%98%E5%8C%96---POP%E4%BC%98%E5%8C%96%E8%A7%84%E5%88%991)
 - 找POP之前pop的数据，并且定义了的数据位置小于当前esp，继续优化
 - esp位置大于等于当前ESP位置，退出优化
 
