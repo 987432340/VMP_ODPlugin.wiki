@@ -41,6 +41,32 @@ RETN
 
 这里有个小问题的猜想，这里push，pop的数字刚好吻合，pop了36，向前优化了32+4没什么问题，假如不是这么巧合，向前优化的字节多了，不就炸了么？应该加上对stackdef的验证，万一优化多了就不好了。
 
+```
+00409A65   pushad              (10)                  espPos:[-0000040], Sk:[-32], EspDef:[-40], EspRef:[0], EspRRef:[0]
+00409A66   jmp     00409BF4                          espPos:[-0000040], Sk:[0], EspDef:[0], EspRef:[0], EspRRef:[0]
+00409BF4   call    00409998    (9)                   espPos:[-0000044], Sk:[-4], EspDef:[-44], EspRef:[0], EspRRef:[0]
+00409998   pushfd              (8)                   espPos:[-0000048], Sk:[-4], EspDef:[-48], EspRef:[0], EspRRef:[0]
+00409999   mov     dword ptr [esp+24], ecx           espPos:[-0000048], Sk:[0], EspDef:[-12], EspRef:[0], EspRRef:[0]
+0040999D   mov     word ptr [esp], di                espPos:[-0000048], Sk:[0], EspDef:[-48], EspRef:[0], EspRRef:[0]
+004099A1   pushad              (7)                   espPos:[-0000080], Sk:[-32], EspDef:[-80], EspRef:[0], EspRRef:[0]
+004099A2   call    00409100    (6)                   espPos:[-0000084], Sk:[-4], EspDef:[-84], EspRef:[0], EspRRef:[0]
+00409100   mov     dword ptr [esp+44], ebp           espPos:[-0000084], Sk:[0], EspDef:[-16], EspRef:[0], EspRRef:[0]
+00409104   push    dword ptr [esp+4]  (5)            espPos:[-0000088], Sk:[-4], EspDef:[-88], EspRef:[-80], EspRRef:[0]
+00409108   pushfd  (4)                               espPos:[-0000092], Sk:[-4], EspDef:[-92], EspRef:[0], EspRRef:[0]
+00409109   mov     dword ptr [esp+48], esi           espPos:[-0000092], Sk:[0], EspDef:[-20], EspRef:[0], EspRRef:[0]
+0040910D   call    00401326  (3)                     espPos:[-0000096], Sk:[-4], EspDef:[-96], EspRef:[0], EspRRef:[0]
+00401326   mov     byte ptr [esp+4], ah              espPos:[-0000096], Sk:[0], EspDef:[-92], EspRef:[0], EspRRef:[0]
+0040132A   pushfd  (2)                               espPos:[-0000100], Sk:[-4], EspDef:[-100], EspRef:[0], EspRRef:[0]
+0040132B   mov     byte ptr [esp+4], 0E8             espPos:[-0000100], Sk:[0], EspDef:[-96], EspRef:[0], EspRRef:[0]
+00401330   mov     dword ptr [esp+4C], edx           espPos:[-0000100], Sk:[0], EspDef:[-24], EspRef:[0], EspRRef:[0]
+00401334   mov     byte ptr [esp+4], 0B7             espPos:[-0000100], Sk:[0], EspDef:[-96], EspRef:[0], EspRRef:[0]
+00401339   mov     dword ptr [esp+48], edi           espPos:[-0000100], Sk:[0], EspDef:[-28], EspRef:[0], EspRRef:[0]
+0040133D   call    004013D6  (1)                     espPos:[-0000104], Sk:[-4], EspDef:[-104], EspRef:[0], EspRRef:[0]
+004013D6   mov     dword ptr [esp+48], edi           espPos:[-0000104], Sk:[0], EspDef:[-32], EspRef:[0], EspRRef:[0]
+004013DA   lea     esp, dword ptr [esp+48]           espPos:[-0000032], Sk:[72], EspDef:[0], EspRef:[0], EspRRef:[-32]
+
+```
+
 - 从栈上pop数据并且在栈上定义数据的位置比当前esp位置小的指令，全部优化掉 
 - 找到esp位置大于或等于当前指令，则优化当前添加的这条指令
 
